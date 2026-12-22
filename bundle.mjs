@@ -1,0 +1,15 @@
+// Optional, zero-dependency single-file demo for reviewers opening a download.
+import { readFileSync, writeFileSync } from "node:fs"
+const bytes = p=>readFileSync(new URL(p,import.meta.url))
+const read = p=>bytes(p).toString("utf8")
+const uri = (p,type)=>"data:"+type+";base64,"+bytes(p).toString("base64")
+const css=read("src/style.css").replace(/\.\.\/assets\/dm-\d+\.woff2/g,p=>uri(p.slice(3),"font/woff2"))
+const js=["engine","horizon","app"].map(n=>read("src/"+n+".mjs")
+  .replace(/^import .*$/gm,"").replace(/^export /gm,"")).join("\n")
+  .replace('await fetch("evidence/testnet.json").then(r=>r.json())',()=> read("evidence/testnet.json").trim().replaceAll("<","\\u003c"))
+const page=read("index.html")
+  .replaceAll("assets/mark.svg",uri("assets/mark.svg","image/svg+xml"))
+  .replace('<link rel="stylesheet" href="src/style.css">',()=>"<style>"+css+"</style>")
+  .replace('<script type="module" src="src/app.mjs"></script>',()=>'<script type="module">\n'+js+'\n</script>')
+  .replace("</body>",()=>"<!--\n"+read("assets/DM-Sans-LICENSE.txt")+"\n-->\n</body>")
+writeFileSync(process.argv[2]??"Windowproof.html",page)

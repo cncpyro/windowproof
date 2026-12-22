@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Check when a Stellar payout can be claimed, find overlapping or missing claim windows, and rehearse the correction without a wallet.">
+ <title>Windowproof • Stellar payout inspector</title>
+ <link rel="icon" href="assets/mark.svg">
+ <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><div class="bar wrap">
+ <a class="brand" href="#simulator"><img alt="" src="assets/mark.svg" width="35" height="35">Windowproof</a>
+ <nav aria-label="Workspace">
+ <a href="#simulator" data-page="simulator">Simulator</a>
+ <a href="#inspect" data-page="inspect">Inspect rules</a>
+ <a href="#proof" data-page="proof">Testnet evidence</a>
+ </nav>
+ <div class="mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 0 1 15-6M21 13a9 9 0 0 1-15 6M1 16 23 5M1 20 23 9"/></svg>Stellar <span>Testnet</span></div>
+</div></header>
+<main class="wrap">
+ <noscript>Enable JavaScript to use this inspector. The command line works independently with Node.js.</noscript>
+ <section id="page-simulator">
+  <div class="intro"><div><h1>Who can claim the payout?</h1><p>Catch gaps and competing claims in a Stellar balance before signing.</p></div>
+   <button id="export" class="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export report</button>
+  </div>
+  <div class="deck">
+   <section class="card settings">
+    <div class="cardtitle"><h2>Grant terms</h2><button id="reset" class="link"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8 8 0 1 1 1 7"/></svg>Reset</button></div>
+    <div class="controls">
+     <div class="field"><label for="end">Recipient can claim for</label>
+      <select id="end"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select>
+     </div>
+     <div class="field"><label for="fallback">Treasury can reclaim</label>
+       <select id="fallback"><option value="fixed">At the planned deadline</option><option value="after">When the recipient expires</option><option value="gap">One second after expiry</option><option value="none">Never</option></select>
+     </div>
+     <div class="field"><div class="row"><label for="lag">Creation delay</label><output id="lagout" for="lag">12 s</output></div>
+      <input type="range" id="lag" min="0" max="30" value="12" step="1">
+      <div class="ends"><span>On time</span><span>30 s late</span></div>
+     </div>
+     <p id="explain" class="muted"></p>
+    </div>
+    <div class="rule"><button class="link" id="viewdraft">Inspect these rules <span aria-hidden="true">→</span></button></div>
+   </section>
+   <div class="card chartcard">
+    <div class="cardtitle"><h2>Claim windows</h2><span class="mono">SIMULATION</span></div>
+    <div class="chartbody">
+     <div class="verdict" id="verdict" role="status"><div><h3 id="result"></h3><p id="detail"></p></div>
+       <button id="repair" class="button primary">Fix handoff</button>
+     </div>
+     <div class="chart" id="chart">
+      <div class="row tracktitle"><strong><i></i>Recipient</strong><span id="rt"></span></div>
+      <div class="track"><div id="recipient"></div></div>
+      <div class="row tracktitle"><strong><i></i>Treasury</strong><span id="st"></span></div>
+      <div class="track"><div id="sponsor"></div></div>
+      <div class="overlay" aria-hidden="true" id="overlay"></div>
+      <div class="needle" id="needle"></div>
+     </div>
+     <input type="range" id="cursor" title="Inspect a ledger close time" aria-label="Seconds after creation" min="0" max="90" value="48" step="1">
+     <div class="ends mono" id="ticks"></div>
+     <div class="cursorbar"><div><button id="prev" aria-label="One second earlier">−</button><output for="cursor" id="now"></output><button id="next" aria-label="One second later">+</button></div>
+      <span id="can" aria-live="polite"></span></div>
+     <div class="scanline" id="scanline"></div>
+    </div>
+   </div>
+  </div>
+  <a class="prooflink" href="#proof">
+   <div class="sigil" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m4 15 20-10 20 10-20 10zM4 24l20 10 20-10M4 33l20 10 20-10"/></svg></div>
+   <div><b>Did Stellar agree?</b><p id="teaser">Follow the payout from creation to recovery on testnet.</p></div>
+   <strong>Review the evidence <span aria-hidden="true">→</span></strong>
+  </a>
+ </section>
+ <section id="page-inspect" hidden>
+  <div class="intro"><div><h1>Inspect claim rules</h1><p>Paste a draft or look up a testnet transaction. Use public data only.</p></div></div>
+  <div class="deck inspector">
+   <div class="card pad">
+    <h2>Testnet transaction</h2><p>Read the original rules even after a balance has been claimed.</p>
+    <label for="hash">Transaction ID</label><input id="hash" type="text" spellcheck="false" autocomplete="off" placeholder="64 hexadecimal characters">
+    <div class="row"><button class="button primary" id="lookup">Look up</button><button class="link" id="sampletx">Use rehearsal ID</button></div>
+    <div id="lookupnote" role="status"></div><div id="found"></div>
+    <hr>
+    <h2>Try a draft</h2>
+    <div class="chips"><button id="mixed">Late creation</button><button id="gap">1 s gap</button><button id="lost">No fallback</button><button id="safe">Repaired</button></div>
+   </div>
+   <div class="card pad">
+    <div class="row"><h2>Predicate inspector</h2><button class="link" id="savejson">Save draft ↓</button></div>
+    <p>Use Horizon claimants and Unix seconds. Local analysis stays on this device.</p>
+    <textarea aria-label="Draft payout JSON" spellcheck="false" id="json" maxlength="60000"></textarea>
+    <div class="row"><button class="button primary" id="analyze">Check rules</button><button id="savecheck" class="link">Export analysis ↓</button></div>
+    <div id="analysis" aria-live="polite"></div>
+   </div>
+  </div>
+ </section>
+ <section id="page-proof" hidden>
+  <div class="intro"><div><h1>Testnet evidence</h1><p>Compare the predicted claim windows with the ledger that decided each attempt.</p></div>
+   <button class="button primary" id="recheck">Recheck with Horizon</button>
+  </div>
+  <div class="notice" role="status" id="origin">Loading the included record…</div>
+  <div id="ledger"></div>
+ </section>
+ <footer><div>Windowproof <span>·</span> Stellar claimable balances</div><a target="_blank" rel="noopener noreferrer" href="https://developers.stellar.org/docs/build/guides/transactions/claimable-balances">How Stellar claims work ↗</a>
+ <p>Checks timing only. Eligibility assumes an unspent balance. Account access, trustlines, available ledgers and asset restrictions can still prevent a claim. Recovery requires a transaction.</p></footer>
+</main>
+<script type="module" src="src/app.mjs"></script>
+</body></html>

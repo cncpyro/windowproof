@@ -1,0 +1,280 @@
+[
+  {
+    "hash": "7e6c0270b75c618db23bedbe4f116b591cf8859cea199b0028c4979bb2e4f4e1",
+    "ledger": 6381312,
+    "created_at": "2026-12-22T09:03:37Z",
+    "successful": true,
+    "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+    "operations": [
+      {
+        "id": "27407526345629697",
+        "transaction_hash": "7e6c0270b75c618db23bedbe4f116b591cf8859cea199b0028c4979bb2e4f4e1",
+        "type": "create_account",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG"
+      },
+      {
+        "id": "27407526345629698",
+        "transaction_hash": "7e6c0270b75c618db23bedbe4f116b591cf8859cea199b0028c4979bb2e4f4e1",
+        "type": "create_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "asset": "native",
+        "amount": "7.0000000",
+        "claimants": [
+          {
+            "destination": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+            "predicate": {
+              "rel_before": "60"
+            }
+          },
+          {
+            "destination": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+            "predicate": {
+              "not": {
+                "rel_before": "60"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "27407526345629699",
+        "transaction_hash": "7e6c0270b75c618db23bedbe4f116b591cf8859cea199b0028c4979bb2e4f4e1",
+        "type": "create_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "asset": "native",
+        "amount": "11.0000000",
+        "claimants": [
+          {
+            "destination": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+            "predicate": {
+              "rel_before": "45"
+            }
+          },
+          {
+            "destination": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+            "predicate": {
+              "not": {
+                "rel_before": "45"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "27407526345629700",
+        "transaction_hash": "7e6c0270b75c618db23bedbe4f116b591cf8859cea199b0028c4979bb2e4f4e1",
+        "type": "create_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "asset": "native",
+        "amount": "3.0000000",
+        "claimants": [
+          {
+            "destination": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+            "predicate": {
+              "rel_before": "30"
+            }
+          },
+          {
+            "destination": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+            "predicate": {
+              "not": {
+                "rel_before": "29"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "27407526345629701",
+        "transaction_hash": "7e6c0270b75c618db23bedbe4f116b591cf8859cea199b0028c4979bb2e4f4e1",
+        "type": "create_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "asset": "native",
+        "amount": "5.0000000",
+        "claimants": [
+          {
+            "destination": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+            "predicate": {
+              "rel_before": "30"
+            }
+          },
+          {
+            "destination": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+            "predicate": {
+              "not": {
+                "rel_before": "31"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "id": "0027407526345629698-0000000001",
+        "type": "claimable_balance_created",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "000000002877720379dd19fb7a243f99d6891dfc74b09e21011af8f960b3065408dd7829",
+        "asset": "native",
+        "amount": "7.0000000"
+      },
+      {
+        "id": "0027407526345629699-0000000001",
+        "type": "claimable_balance_created",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "0000000007fcd98f0e6ccaa990b25131da39425526c2254158b64f3b76197dc61bb6d377",
+        "asset": "native",
+        "amount": "11.0000000"
+      },
+      {
+        "id": "0027407526345629700-0000000001",
+        "type": "claimable_balance_created",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "00000000a300700be3e9b64949451a5b8cf9d32187e7ec14c303e1abdd0943b9fc8e7e60",
+        "asset": "native",
+        "amount": "3.0000000"
+      },
+      {
+        "id": "0027407526345629701-0000000001",
+        "type": "claimable_balance_created",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "00000000130511443688f2836fc8793af865a86039dfbc79e4721371cce2ffa6041d28b4",
+        "asset": "native",
+        "amount": "5.0000000"
+      }
+    ]
+  },
+  {
+    "hash": "ad84e56feacb5c8bd4b3510234ec1510e570a35303fc0cd93838f97b8e78cb61",
+    "ledger": 6381313,
+    "created_at": "2026-12-22T09:03:42Z",
+    "successful": false,
+    "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+    "result_xdr": "AAAAAAAAAGT/////AAAAAQAAAAAAAAAP/////gAAAAA=",
+    "operations": [
+      {
+        "id": "27407530640633857",
+        "transaction_hash": "ad84e56feacb5c8bd4b3510234ec1510e570a35303fc0cd93838f97b8e78cb61",
+        "type": "claim_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "claimant": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "0000000007fcd98f0e6ccaa990b25131da39425526c2254158b64f3b76197dc61bb6d377"
+      }
+    ],
+    "effects": []
+  },
+  {
+    "hash": "a717701c77f2e0ba851581d740b7f03daada62bd7dc422ac1f6c3ef4101b6f9c",
+    "ledger": 6381314,
+    "created_at": "2026-12-22T09:03:47Z",
+    "successful": true,
+    "source_account": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+    "operations": [
+      {
+        "id": "27407534935519233",
+        "transaction_hash": "a717701c77f2e0ba851581d740b7f03daada62bd7dc422ac1f6c3ef4101b6f9c",
+        "type": "claim_claimable_balance",
+        "source_account": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+        "claimant": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+        "balance_id": "000000002877720379dd19fb7a243f99d6891dfc74b09e21011af8f960b3065408dd7829"
+      }
+    ],
+    "effects": [
+      {
+        "id": "0027407534935519233-0000000001",
+        "type": "claimable_balance_claimed",
+        "account": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+        "balance_id": "000000002877720379dd19fb7a243f99d6891dfc74b09e21011af8f960b3065408dd7829",
+        "asset": "native",
+        "amount": "7.0000000"
+      },
+      {
+        "id": "0027407534935519233-0000000002",
+        "type": "account_credited",
+        "account": "GD3R7HV5APPMUAZBFJ5BQ3SMB6MZZDCHDWC3XYNZC2H7MSWA2QTPTAOG",
+        "asset_type": "native",
+        "amount": "7.0000000"
+      }
+    ]
+  },
+  {
+    "hash": "03b8d9a39c1f5b143612b13338fbbbe63cbef7005900df4c3d78020ee8e210cd",
+    "ledger": 6381322,
+    "created_at": "2026-12-22T09:04:27Z",
+    "successful": true,
+    "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+    "operations": [
+      {
+        "id": "27407569295278081",
+        "transaction_hash": "03b8d9a39c1f5b143612b13338fbbbe63cbef7005900df4c3d78020ee8e210cd",
+        "type": "claim_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "claimant": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "0000000007fcd98f0e6ccaa990b25131da39425526c2254158b64f3b76197dc61bb6d377"
+      },
+      {
+        "id": "27407569295278082",
+        "transaction_hash": "03b8d9a39c1f5b143612b13338fbbbe63cbef7005900df4c3d78020ee8e210cd",
+        "type": "claim_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "claimant": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "00000000a300700be3e9b64949451a5b8cf9d32187e7ec14c303e1abdd0943b9fc8e7e60"
+      },
+      {
+        "id": "27407569295278083",
+        "transaction_hash": "03b8d9a39c1f5b143612b13338fbbbe63cbef7005900df4c3d78020ee8e210cd",
+        "type": "claim_claimable_balance",
+        "source_account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "claimant": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "00000000130511443688f2836fc8793af865a86039dfbc79e4721371cce2ffa6041d28b4"
+      }
+    ],
+    "effects": [
+      {
+        "id": "0027407569295278081-0000000001",
+        "type": "claimable_balance_claimed",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "0000000007fcd98f0e6ccaa990b25131da39425526c2254158b64f3b76197dc61bb6d377",
+        "asset": "native",
+        "amount": "11.0000000"
+      },
+      {
+        "id": "0027407569295278081-0000000002",
+        "type": "account_credited",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "asset_type": "native",
+        "amount": "11.0000000"
+      },
+      {
+        "id": "0027407569295278082-0000000001",
+        "type": "claimable_balance_claimed",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "00000000a300700be3e9b64949451a5b8cf9d32187e7ec14c303e1abdd0943b9fc8e7e60",
+        "asset": "native",
+        "amount": "3.0000000"
+      },
+      {
+        "id": "0027407569295278082-0000000002",
+        "type": "account_credited",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "asset_type": "native",
+        "amount": "3.0000000"
+      },
+      {
+        "id": "0027407569295278083-0000000001",
+        "type": "claimable_balance_claimed",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "balance_id": "00000000130511443688f2836fc8793af865a86039dfbc79e4721371cce2ffa6041d28b4",
+        "asset": "native",
+        "amount": "5.0000000"
+      },
+      {
+        "id": "0027407569295278083-0000000002",
+        "type": "account_credited",
+        "account": "GALQQJIQB4BRTIDOSHYAO6FNNXHQOJVPYWCUS22CS6FOSF54IZITOBSG",
+        "asset_type": "native",
+        "amount": "5.0000000"
+      }
+    ]
+  }
+]

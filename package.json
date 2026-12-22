@@ -1,0 +1,17 @@
+{
+  "name": "windowproof",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Find gaps and races in Stellar claimable balance payouts before signing.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "audit": "node audit.mjs",
+    "verify": "node verify.mjs"
+  },
+  "license": "MIT"
+}

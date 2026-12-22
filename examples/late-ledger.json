@@ -1,0 +1,8 @@
+{
+  "earliest": 1800000000,
+  "latest": 1800000120,
+  "claimants": [
+    {"destination":"recipient", "predicate":{"rel_before":"60"}},
+    {"destination":"treasury", "predicate":{"not":{"abs_before_epoch":"1800000060"}}}
+  ]
+}

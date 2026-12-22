@@ -1,0 +1,33 @@
+1
+00:00:00,125 --> 00:00:07,500
+A Stellar grant gives a developer sixty seconds to claim. What happens if the ledger closes twelve
+seconds late?
+
+2
+00:00:07,750 --> 00:00:17,292
+The recipient’s timer starts at creation. The treasury uses a fixed deadline. For twelve seconds, either
+account can take the entire balance.
+
+3
+00:00:17,542 --> 00:00:26,000
+Windowproof finds the overlap. Click Fix handoff. Both rules now use the same clock. All thirty-one start
+times pass.
+
+4
+00:00:26,250 --> 00:00:34,667
+Inspect a real testnet transaction. One grant has a one-second overlap. Another leaves a second where
+nobody qualifies.
+
+5
+00:00:34,917 --> 00:00:42,500
+On Stellar testnet, the treasury tried to reclaim early. Stellar refused. The recipient collected a different
+grant.
+
+6
+00:00:42,750 --> 00:00:52,208
+After expiry, three balances returned to the treasury. Recheck with Horizon compares all five attempts,
+down to the actual account credits.
+
+7
+00:00:52,458 --> 00:01:00,542
+The inspector also runs locally. Test the rules before signing. No wallet, login, or real funds required.
