@@ -1,12 +1,14 @@
 # Windowproof
 
+[**Open Windowproof**](https://cncpyro.github.io/windowproof/) · [Watch the one-minute demo with captions](https://cncpyro.github.io/windowproof/demo/)
+
 **Who can take this Stellar payout if the ledger closes a second late?**
 
 A grant operator gives a developer 60 seconds to collect. The developer’s window starts when the balance is created. The treasury’s fallback starts at a fixed time. If the ledger closes 12 seconds late, both parties can claim the entire grant for 12 seconds. Only the first successful claim gets it.
 
 Windowproof shows the first conflicting second, the accounts involved and how to align the rules. It also flags gaps, permanently inaccessible balances and claimants who never get a turn. Use the visual simulator, inspect a real Stellar testnet transaction, or check an unsigned transaction file before signing.
 
-[Captioned one-minute walkthrough](demo/Windowproof.mp4) · [Transcript](demo/Windowproof.srt) · [Ledger evidence](#stellar-testnet-evidence)
+[Video file](demo/Windowproof.mp4) · [Transcript](demo/Windowproof.srt) · [Ledger evidence](#stellar-testnet-evidence)
 
 ![A 12-second overlap between the recipient and the treasury](demo/desktop.png)
 
