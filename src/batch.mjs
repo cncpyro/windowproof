@@ -13,6 +13,17 @@ export function grantExamples(aligned = false) {
   ]
 }
 
+// A one-second exception in a treasury rule can overlap the first five seconds
+// of the recipient's window even when both endpoint creation times are safe.
+export function exceptionExample() {
+  const claimants = pair(5,5)
+  claimants[1].predicate = {or:[
+    claimants[1].predicate,
+    {and:[{abs_before_epoch:"1009"},{not:{abs_before_epoch:"1008"}}]}
+  ]}
+  return [{name:"One-second treasury exception", earliest:1000, latest:1012, claimants}]
+}
+
 export function reviewGrants(drafts) {
   if (!Array.isArray(drafts) || drafts.length < 1 || drafts.length > 25) {
     throw new Error("Supply a JSON array of 1 to 25 named drafts.")

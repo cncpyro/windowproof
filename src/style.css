@@ -118,6 +118,11 @@ summary{cursor:pointer;font-weight:600}
 .batch-actions{display:flex;flex-wrap:wrap;gap:12px}
 .batch-actions [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
 .batch-actions .link{margin-left:auto}
+#batch-starts:not(:empty){display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin:20px 0}
+#batch-starts button{padding:9px 0;border:1px solid transparent;border-radius:9px;font-size:15px;font-weight:700;line-height:1.45;cursor:pointer}
+#batch-starts span{display:block;font-size:12px;font-weight:500}
+#batch-starts button:hover,#batch-starts button:focus-visible{border-color:currentColor;text-decoration:underline}
+@media(max-width:900px){#batch-starts:not(:empty){grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}}
 #batch-context,.batch-row p,.batch-card details p{margin:12px 0;color:var(--soft)}
 #batch-summary{font-size:21px;font-weight:600;margin:28px 0 12px;overflow-wrap:anywhere}
 .needs-review{color:#9e3d14;background:#fff3e9}

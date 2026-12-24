@@ -2,9 +2,23 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import { spawnSync } from "node:child_process"
-import { replay, txUrl, inspectTx } from "../src/horizon.mjs"
+import { replay, txUrl, inspectTx, lookupBalances } from "../src/horizon.mjs"
 
 const evidence=JSON.parse(readFileSync(new URL("../evidence/testnet.json",import.meta.url)))
+test("only the recorded creation ID gets a labeled fallback, cleared on recovery",async()=>{
+  const hash=evidence[0].hash
+  const missing=async()=>{throw new Error("Horizon replied HTTP 404")}
+  for(const read of [missing,async()=>[],async()=>[{}]]){
+    const fallback=await lookupBalances(hash,evidence,read)
+    assert.equal(fallback.recorded,true)
+    assert.deepEqual(fallback.list.map(o=>o.report.issues[0]?.kind),[undefined,undefined,"race","gap"])
+  }
+  const other=evidence[1].hash
+  await assert.rejects(lookupBalances(other,evidence,missing),/404/)
+  assert.deepEqual(await lookupBalances(other,evidence,async()=>[]),{list:[],recorded:false})
+  const fresh=evidence[0].operations.slice(1)
+  assert.deepEqual(await lookupBalances(hash,evidence,async()=>fresh),{list:fresh,recorded:false})
+})
 test("real rehearsal outcomes, elapsed seconds and one-second hazards",()=>{
   const {grants,events}=replay(evidence)
   assert.deepEqual(events.map(t=>[t.index,t.elapsed,t.successful]),

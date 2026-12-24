@@ -1,6 +1,6 @@
 import { audit, auditDraft, pair, sweep } from "./engine.mjs"
-import { grantExamples, reviewGrants, grantFinding } from "./batch.mjs"
-import { inspectTx, readRehearsal, replay, txUrl } from "./horizon.mjs"
+import { grantExamples, exceptionExample, reviewGrants, grantFinding } from "./batch.mjs"
+import { lookupBalances, readRehearsal, replay, txUrl } from "./horizon.mjs"
 
 const el = id => document.getElementById(id)
 const set = (id,value) => { el(id).textContent = value }
@@ -180,20 +180,37 @@ async function displayBatch(mode, file) {
   save.disabled = true
   save.onclick = null
   list.replaceChildren()
+  const starts = el("batch-starts")
+  starts.replaceChildren()
   set("batch-context", custom ? "Local file · timing only" :
     "Synthetic example · 60 seconds to claim · creation can be up to 12 seconds late. " +
     (aligned ? "Treasury recovery now begins exactly when each recipient’s window ends." :
       "Compare the original drafts with aligned deadlines. No transactions are sent."))
-  for (const name of ["original", "aligned"]) el("batch-"+name).setAttribute("aria-pressed", String(name === mode))
+  for (const name of ["original", "aligned", "middle"]) el("batch-"+name).setAttribute("aria-pressed", String(name === mode))
   summary.textContent = "Checking timing…"
   summary.className = ""
   try {
     if (custom && file.size > 256 * 1024) throw new Error("Choose a JSON file up to 256 KB.")
-    const drafts = custom ? JSON.parse(await file.text()) : grantExamples(aligned)
+    const drafts = custom ? JSON.parse(await file.text()) : mode === "middle" ? exceptionExample() : grantExamples(aligned)
     if (request !== batchRequest) return
     const {held, results} = reviewGrants(drafts)
+    if (mode === "middle") {
+      const {earliest,latest,claimants} = drafts[0]
+      const unsafe = []
+      for (let t=earliest;t<=latest;t++) if (!audit(claimants,t).ok) unsafe.push(t)
+      const endpoints = [earliest,latest].filter(t=>!unsafe.includes(t)).length
+      set("batch-context","Synthetic grant · The recipient gets five seconds. An exception lets the treasury claim at second 1008. " +
+        endpoints+" of 2 endpoint checks pass. Checking all "+(latest-earliest+1)+" start times finds "+
+        unsafe.length+" unsafe starts. Select a start time to see who can claim.")
+      for (let t=earliest;t<=latest;t++) {
+        const overlap=unsafe.includes(t)
+        const b=add(starts,"button",String(t),overlap?"needs-review":"timing-pass")
+        add(b,"span",overlap?"Race":"Pass")
+        b.onclick=()=>openDraft({earliest:t,claimants})
+      }
+    }
     summary.className = held ? "needs-review" : "timing-pass"
-    summary.textContent = held ? held + " of " + results.length + " need review" :
+    summary.textContent = held ? held + " of " + results.length + (held===1 ? " needs review" : " need review") :
       "Timing checks passed for " + results.length + (results.length === 1 ? " draft" : " drafts")
     for (const grant of results) {
       const row = add(list,"div","","batch-row")
@@ -215,6 +232,7 @@ async function displayBatch(mode, file) {
 }
 el("batch-original").onclick = () => displayBatch("original")
 el("batch-aligned").onclick = () => displayBatch("aligned")
+el("batch-middle").onclick = () => displayBatch("middle")
 el("batch-load").onclick = () => el("batch-file").click()
 el("batch-file").onchange = event => {
   const file = event.target.files[0]
@@ -235,6 +253,7 @@ el("lost").onclick=()=>openDraft({earliest:planned,claimants:pair(60,60).slice(0
 el("safe").onclick=()=>openDraft({earliest:planned,latest:planned+120,claimants:pair(60,60)})
 openDraft(mixed,false)
 
+let rehearsalRows
 el("lookup").onclick=async()=>{
   const found=el("found")
   found.replaceChildren()
@@ -243,10 +262,11 @@ el("lookup").onclick=async()=>{
   input.disabled=el("lookup").disabled=el("sampletx").disabled=true
   set("lookupnote","Requesting public operations…")
   try {
-    const list=await inspectTx(id)
-    set("lookupnote",list.length ? list.length+" created balances. Select one to inspect.":"No successful balance creation found in this transaction.")
+    const {list,recorded,reason}=await lookupBalances(id,rehearsalRows)
+    set("lookupnote",recorded ? "Live verification unavailable ("+reason+"). Showing four recorded testnet balances only." :
+      list.length ? "Live Horizon lookup · "+list.length+" created balances. Select one to inspect.":"No successful balance creation found in this transaction.")
     list.forEach((o,i)=>{
-      const b=add(found,"button",(i+1)+" · "+o.amount+" "+(o.asset==="native"?"XLM":brief(o.asset))+" · "+format(o.report),"link")
+      const b=add(found,"button",(recorded?"Recorded ":"")+(i+1)+" · "+o.amount+" "+(o.asset==="native"?"XLM":brief(o.asset))+" · "+format(o.report),"link")
       b.onclick=()=>openDraft({earliest:o.report.start,claimants:o.claimants})
     })
   } catch (e) { set("lookupnote",e.message+". When offline, try the included examples.") }
@@ -301,6 +321,7 @@ async function initEvidence() {
   try {
     const rows=await fetch("evidence/testnet.json").then(r=>r.json())
     renderEvidence(rows)
+    rehearsalRows=rows
     const saved="Recorded Stellar testnet results · "+rows[0].created_at.replace("T"," ").replace("Z"," UTC")
     set("origin",saved)
     el("sampletx").onclick=()=>{ el("hash").value=rows[0].hash; el("lookup").click() }

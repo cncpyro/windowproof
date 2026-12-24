@@ -23,6 +23,22 @@ export async function inspectTx(hash) {
   }))
 }
 
+// A saved rehearsal can outlive Horizon's history. Never substitute it for another ID.
+export async function lookupBalances(hash, recording, read = inspectTx) {
+  const sample = Boolean(recording?.[0]?.hash && hash === recording[0].hash)
+  try {
+    const list = await read(hash)
+    if (sample && list.length !== 4) throw new Error("The live rehearsal record is incomplete")
+    return {list, recorded:false}
+  } catch (error) {
+    if (!sample) throw error
+    const {grants} = replay(recording)
+    const list = grants.map(({amount, claimants, analysis}) =>
+      ({asset:"native", amount, claimants, report:analysis}))
+    return {list, recorded:true, reason:error.message}
+  }
+}
+
 // Keep only the public facts used in the replay. Never follow remote links.
 async function load(hash) {
   const url = txUrl(hash)

@@ -1,6 +1,6 @@
 import {test} from "node:test"
 import assert from "node:assert/strict"
-import {grantExamples, reviewGrants, grantFinding} from "../src/batch.mjs"
+import {grantExamples, exceptionExample, reviewGrants, grantFinding} from "../src/batch.mjs"
 import {audit} from "../src/engine.mjs"
 import {spawnSync} from "node:child_process"
 
@@ -19,6 +19,20 @@ test("two different timing failures and one valid handoff", () => {
   }
   assert.equal(reviewGrants(grantExamples(true)).held,0)
   assert.deepEqual(batch,grantExamples())
+})
+test("two safe endpoints hide five unsafe intermediate starts", () => {
+  const [draft] = exceptionExample()
+  const bad = []
+  for (let t=draft.earliest;t<=draft.latest;t++) {
+    // Independent point check. The treasury gets an exception at second 1008.
+    const collision = t <= 1008 && 1008 < t+5
+    assert.equal(audit(draft.claimants,t).ok,!collision)
+    if (collision) bad.push(t)
+  }
+  assert.deepEqual(bad,[1004,1005,1006,1007,1008])
+  const review = reviewGrants([draft])
+  assert.equal(review.held,1)
+  assert.deepEqual(review.results[0].risk,{delay:4,at:4,kind:"race",never:[]})
 })
 test("an unreachable claimant needs review even without a gap", () => {
   const one=grantExamples(true)[0]

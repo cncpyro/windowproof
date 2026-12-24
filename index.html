@@ -80,10 +80,12 @@
    <div class="batch-actions">
     <button class="button" id="batch-original" aria-pressed="true">Original drafts</button>
     <button class="button" id="batch-aligned" aria-pressed="false">Aligned deadlines</button>
+    <button class="button" id="batch-middle" aria-pressed="false">Test the endpoints</button>
     <button class="link" id="batch-load">Open local JSON</button>
     <input id="batch-file" type="file" accept=".json,application/json" hidden>
    </div>
    <p id="batch-context"></p>
+   <div id="batch-starts" role="group" aria-label="Inspect a specific creation second"></div>
    <div role="status" id="batch-summary"></div>
    <div id="batch-results"></div>
    <details><summary>Check your own drafts</summary>

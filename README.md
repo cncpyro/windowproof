@@ -27,7 +27,8 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). Use Ctrl+C to stop the server. Th
 1. Move the creation delay to zero, then forward by one second. At +59 both accounts qualify. At +60 only the treasury qualifies.
 2. Select **Fix handoff**. The treasury now uses the exact complement of the recipient’s relative cutoff. Try any delay. Use **Undo fix** to compare. This changes only the simulated draft.
 3. Open **Testnet evidence** and click **Recheck with Horizon**. The client compares four real transactions against the bundled record. It checks a rejection and four individual account credits.
-4. Open **Inspect rules** and choose **Use rehearsal ID**. Select the third or fourth balance. The grants contain deliberate one-second errors. Change a predicate, run **Check rules**, and export the analysis.
+4. Open **Inspect rules** and choose **Use rehearsal ID**. Select the third or fourth balance. The grants contain deliberate one-second errors. Change a predicate, run **Check rules**, and export the analysis. If Horizon cannot return the complete rehearsal, the inspector labels the four bundled balances as recorded. Other IDs never receive this fallback.
+5. In [Batch review](https://cncpyro.github.io/windowproof/#batch), choose **Test the endpoints**. In this separate synthetic example, the recipient gets five seconds and a treasury exception permits a claim at second 1008. Both endpoint starts (1000 and 1012) look safe. Windowproof flags an overlap for starts 1004 through 1008. Select **Inspect** to see the first conflict. An independent check of all thirteen creation seconds is in [the test](test/batch.test.mjs).
 
 ## Stellar testnet evidence
 
