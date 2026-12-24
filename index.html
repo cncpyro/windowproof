@@ -13,6 +13,7 @@
  <a class="brand" href="#simulator"><img alt="" src="assets/mark.svg" width="35" height="35">Windowproof</a>
  <nav aria-label="Workspace">
  <a href="#simulator" data-page="simulator">Simulator</a>
+ <a href="#batch" data-page="batch">Batch review</a>
  <a href="#inspect" data-page="inspect">Inspect rules</a>
  <a href="#proof" data-page="proof">Testnet evidence</a>
  </nav>
@@ -69,6 +70,27 @@
    <div><b>Did Stellar agree?</b><p id="teaser">Follow the payout from creation to recovery on testnet.</p></div>
    <strong>Review the evidence <span aria-hidden="true">→</span></strong>
   </a>
+ </section>
+ <section id="page-batch" hidden>
+  <div class="intro"><div><h1>Review a grant batch</h1>
+   <p>Find competing claims and gaps before anyone signs.</p></div>
+   <button class="button" id="batch-export">Export review</button>
+  </div>
+  <div class="card batch-card">
+   <div class="batch-actions">
+    <button class="button" id="batch-original" aria-pressed="true">Original drafts</button>
+    <button class="button" id="batch-aligned" aria-pressed="false">Aligned deadlines</button>
+    <button class="link" id="batch-load">Open local JSON</button>
+    <input id="batch-file" type="file" accept=".json,application/json" hidden>
+   </div>
+   <p id="batch-context"></p>
+   <div role="status" id="batch-summary"></div>
+   <div id="batch-results"></div>
+   <details><summary>Check your own drafts</summary>
+    <p>Start with the <button class="link" id="batch-sample">example JSON</button>. Supply 1–25 drafts with unique names, earliest and latest creation times in Unix seconds and Stellar claimants. Use public information only. Files stay on this device.</p>
+    <p>Each hold shows the earliest affected creation time in the range. Inspect a row to see the claim rules. Edits in the inspector are separate from the batch. A pass checks timing only.</p>
+   </details>
+  </div>
  </section>
  <section id="page-inspect" hidden>
   <div class="intro"><div><h1>Inspect claim rules</h1><p>Paste a draft or look up a testnet transaction. Use public data only.</p></div></div>

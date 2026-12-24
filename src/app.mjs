@@ -1,4 +1,5 @@
 import { audit, auditDraft, pair, sweep } from "./engine.mjs"
+import { grantExamples, reviewGrants, grantFinding } from "./batch.mjs"
 import { inspectTx, readRehearsal, replay, txUrl } from "./horizon.mjs"
 
 const el = id => document.getElementById(id)
@@ -18,7 +19,7 @@ function download(name,value) {
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function route() {
-  const page = ["inspect","proof"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "simulator"
+  const page = ["batch","inspect","proof"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "simulator"
   for (const item of document.querySelectorAll("[data-page]")) {
     const active = item.dataset.page === page
     if (active) item.setAttribute("aria-current","page")
@@ -168,6 +169,60 @@ function openDraft(data,scroll=true) {
   }
 }
 el("analyze").onclick=checkDraft
+
+// Batch results are independent of single-draft edits and the testnet history.
+let batchRequest = 0
+async function displayBatch(mode, file) {
+  const request = ++batchRequest
+  const list = el("batch-results"), summary = el("batch-summary")
+  const save = el("batch-export")
+  const custom = mode === "local", aligned = mode === "aligned"
+  save.disabled = true
+  save.onclick = null
+  list.replaceChildren()
+  set("batch-context", custom ? "Local file · timing only" :
+    "Synthetic example · 60 seconds to claim · creation can be up to 12 seconds late. " +
+    (aligned ? "Treasury recovery now begins exactly when each recipient’s window ends." :
+      "Compare the original drafts with aligned deadlines. No transactions are sent."))
+  for (const name of ["original", "aligned"]) el("batch-"+name).setAttribute("aria-pressed", String(name === mode))
+  summary.textContent = "Checking timing…"
+  summary.className = ""
+  try {
+    if (custom && file.size > 256 * 1024) throw new Error("Choose a JSON file up to 256 KB.")
+    const drafts = custom ? JSON.parse(await file.text()) : grantExamples(aligned)
+    if (request !== batchRequest) return
+    const {held, results} = reviewGrants(drafts)
+    summary.className = held ? "needs-review" : "timing-pass"
+    summary.textContent = held ? held + " of " + results.length + " need review" :
+      "Timing checks passed for " + results.length + (results.length === 1 ? " draft" : " drafts")
+    for (const grant of results) {
+      const row = add(list,"div","","batch-row")
+      add(row,"strong",grant.ok ? "Pass" : "Hold",grant.ok ? "timing-pass" : "needs-review")
+      const body = add(row,"div","")
+      add(body,"h3",grant.name)
+      add(body,"p",grantFinding(grant))
+      const button = add(row,"button","Inspect →","link")
+      button.setAttribute("aria-label","Inspect " + grant.name)
+      button.onclick = () => openDraft(grant.draft)
+    }
+    save.onclick = () => download("windowproof-batch",{source: custom ? "Local file" : "Synthetic " + mode, held, results})
+    save.disabled = false
+  } catch (error) {
+    if (request !== batchRequest) return
+    summary.className = "needs-review"
+    summary.textContent = error instanceof SyntaxError ? "Invalid JSON. No result." : error.message
+  }
+}
+el("batch-original").onclick = () => displayBatch("original")
+el("batch-aligned").onclick = () => displayBatch("aligned")
+el("batch-load").onclick = () => el("batch-file").click()
+el("batch-file").onchange = event => {
+  const file = event.target.files[0]
+  if (file) displayBatch("local",file)
+  event.target.value = ""
+}
+el("batch-sample").onclick = () => download("windowproof-example",grantExamples())
+displayBatch("original")
 el("json").oninput=()=>{
   set("analysis","Draft changed. Check it again to update the result.")
   el("savecheck").disabled=el("savejson").disabled=true

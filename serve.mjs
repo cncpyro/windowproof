@@ -2,7 +2,7 @@ import { createServer } from "node:http"
 import { readFile } from "node:fs/promises"
 import { extname } from "node:path"
 
-const files = new Set(["index.html","src/engine.mjs","src/horizon.mjs","src/app.mjs","src/style.css",
+const files = new Set(["index.html","src/engine.mjs","src/horizon.mjs","src/batch.mjs","src/app.mjs","src/style.css",
   "assets/mark.svg","assets/DM-Sans-LICENSE.txt","evidence/testnet.json",...[400,500,600,700].map(w=>"assets/dm-"+w+".woff2")])
 const types = {".html":"text/html",".mjs":"text/javascript",".css":"text/css",".woff2":"font/woff2",
   ".svg":"image/svg+xml",".json":"application/json",".txt":"text/plain"}

@@ -1,6 +1,6 @@
 # Windowproof
 
-[**Open Windowproof**](https://cncpyro.github.io/windowproof/) · [Watch the one-minute demo with captions](https://cncpyro.github.io/windowproof/demo/)
+[**Open Windowproof**](https://cncpyro.github.io/windowproof/) · [Review a batch](https://cncpyro.github.io/windowproof/#batch) · [Watch the one-minute demo with captions](https://cncpyro.github.io/windowproof/demo/)
 
 **Who can take this Stellar payout if the ledger closes a second late?**
 
@@ -50,7 +50,28 @@ node verify.mjs
 
 The first two commands stay offline. The third fetches public data from Stellar's Horizon testnet and compares selected fields with [the recording](evidence/testnet.json). It checks operation IDs, balance IDs, predicates, ledger times, claimants, amounts, claim effects, credit effects and the specific failure in a classic single-operation result. Testnet resets and data retention can remove live history. The offline replay can still run. It relies on the included recording. The live verifier trusts Horizon and is not a consensus verifier.
 
-## Before releasing a payout batch
+## Which grants would you hold before signing?
+
+[Open the three-draft review](https://cncpyro.github.io/windowproof/#batch). A grants team intends to give each recipient exactly 60 seconds. A ledger may create a balance up to 12 seconds later than planned. Simply checking the rules at the planned time misses the first problem.
+
+| Synthetic draft | Finding over all 13 possible start times |
+| --- | --- |
+| Developer | Hold. If creation slips one second, both parties can claim at second 59. Only one can collect. |
+| Translation | Hold. Neither party can claim at second 60 because recovery starts a second late. |
+| Community | Pass. The recipient expires exactly when recovery begins. |
+
+Select **Aligned deadlines**. Using the same relative cutoff for both parties clears all three timing checks. **Inspect** opens the exact rules behind a finding. These examples are separate from the real testnet transactions above. No wallet, network connection or funds are required for the analysis.
+
+Run each command separately. The first intentionally exits with status 1. The second exits with 0.
+
+```sh
+node examples/review-grants.mjs
+node examples/review-grants.mjs --aligned
+```
+
+For your own drafts, download the example JSON under **Check your own drafts**. Each array item is a single draft as described below with a unique `name`. Open the edited file locally in the browser (up to 256 KB) or run `node examples/review-grants.mjs path/to/batch.json`. Both interfaces use the same [timing checks](src/batch.mjs) on 1–25 drafts. A hold means review the timing before signing. An invalid input aborts the entire batch and the CLI exits with 2. The browser can export its findings. No file is uploaded.
+
+## Check a single draft
 
 A wallet or grants team can check drafts during review or in CI. Run the following separately. The first intentionally exits with code 1 and prints the earliest counterexample. The second exits with 0. Input or syntax failures return 2.
 
